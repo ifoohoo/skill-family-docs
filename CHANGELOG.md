@@ -1,5 +1,10 @@
 # 变更日志
 
+## 0.7.2
+
+- 统一按四段式标准结构升级全部 5 个技能入口（`help`、`quickstart`、`setup`、`build-site`、`check-site`）的 `SKILL.md`：补全适用边界、核心输入输出契约、分步工序分工及 AI 首轮自审与完成判据，同时保持既有断言句式与无失效路径引用。
+- 同步生成四份平台适配器副本（`adapters/{claude,codex,kimi,workbuddy}`），并将五宿主插件清单、四份平台清单、`components.md`、`README.md` 及公开文档站版本对齐至 `0.7.2`。
+
 ## 0.7.1
 
 - 全面优化 5 个技能（`help`、`quickstart`、`setup`、`build-site`、`check-site`）、参考文档（`components.md`、`expression-registry.md`）与 `README.md` 的中文表达，清理生硬行文与新旧版本对比套话。
