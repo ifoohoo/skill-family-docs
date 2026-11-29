@@ -1,5 +1,11 @@
 # 变更日志
 
+## 0.7.1
+
+- 全面优化 5 个技能（`help`、`quickstart`、`setup`、`build-site`、`check-site`）、参考文档（`components.md`、`expression-registry.md`）与 `README.md` 的中文表达，清理生硬行文与新旧版本对比套话。
+- 对齐 `humanize-rewrite@0.1.2` 的真实能力说明：明确内置目录默认绑定 `shuorenhua`，将开发工作区验证依赖升级至 `humanize-rewrite@0.1.2`，并同步更新 Claude Code、Codex、Kimi Code、WorkBuddy/CodeBuddy 与 Antigravity 五宿主对 `humanize-rewrite` 方法注册表解析的支持说明。
+- 五宿主插件清单、四份平台清单、适配器副本及公开文档站同步升级至 `0.7.1`。
+
 ## 0.7.0
 
 - 重塑技能体系为职责清晰的 5 个技能：`skill-family-docs-help`、`skill-family-docs-quickstart`、`skill-family-docs-setup`、`skill-family-docs-build-site` 与 `skill-family-docs-check-site`，清理旧的三技能碎片与机械句长/连词统计脚本 `check-style.mjs`。
