@@ -5,7 +5,7 @@ description: skill-family-docs 技能族的能力导览。说明五个技能各�
 
 # skill-family-docs 能力导览
 
-`skill-family-docs` 帮助开发者为技能族与命令行工具规划、撰写、渲染并核验现代静态文档站，无需自行搭建前端脚手架。它与独立 npm 命令行包 `skill-family-doc-render@0.8.0` 配合使用：技能负责完成本地接入、按外部使用者视角组织内容并把控可读性；命令行工具负责确定性 Markdown 编译、`modern` 三栏模板渲染、内容指纹防缓存（`?v=<sha8>`）、解码后防泄漏扫描与只读门禁检查。
+`skill-family-docs` 帮助开发者为技能族与命令行工具规划、撰写、渲染并核验现代静态文档站，无需自行搭建前端脚手架。它与独立 npm 命令行包 `skill-family-doc-render@0.8.1` 配合使用：技能负责完成本地接入、按外部使用者视角组织内容并把控可读性；命令行工具负责确定性 Markdown 编译、`modern` 三栏模板渲染、内容指纹防缓存（`?v=<sha8>`）、解码后防泄漏扫描与只读门禁检查。
 
 ## 一、适用场景与不做边界
 
@@ -21,7 +21,7 @@ description: skill-family-docs 技能族的能力导览。说明五个技能各�
 
 - **用户诉求**：使用者的自然语言提问、目标项目路径（可选）或所处阶段（首次建站、增量刷新、纯渲染、发版前检查）。
 - **核心配置文件**：工作区根目录的 `public-release.json`（声明 `site.dir`、`site.target`、`site.pages`、`site.format: "markdown-v2"`、`site.template: "modern"`、`publicSiteRepo` 与 `pagesUrl`）以及 `pages.json`（声明站点标题、标语、分组与页面顺序，各页正文存放在 `site.dir/<id>.md`）。
-- **协同工具**：`skill-family-doc-render@0.8.0` CLI（常用只读检查命令均在 `public-release.json` 所在目录执行）。
+- **协同工具**：`skill-family-doc-render@0.8.1` CLI（常用只读检查命令均在 `public-release.json` 所在目录执行）。
 
 ### 2. 五个技能分工与输出产物
 
@@ -45,10 +45,10 @@ description: skill-family-docs 技能族的能力导览。说明五个技能各�
    - **统一公开站点链接与 CLI 检查命令**：新站点配置 `site.format: "markdown-v2"` 与 `site.template: "modern"`（已有配置中的 `markdown-v1` 与 `editorial` 会自动兼容映射至新内核）。独立公开静态文档仓统一命名为 `<owner>/<id>-site`（`main:/` 部署，打 `site-v{version}` 标签），在 `site` 下填写 `publicSiteRepo` 与 `pagesUrl`，并在关联公开仓库的 `About -> Website (homepageUrl)`、`package.json#homepage` 及公开 `README.md` 首屏三处同步写明在线文档地址，关停旧插件仓内重复的 Pages。常用只读检查命令如下：
 
 ```bash
-npx skill-family-doc-render@0.8.0 --check-project --repo <name>
-npx skill-family-doc-render@0.8.0 --check-layout --repo <name>
-npx skill-family-doc-render@0.8.0 --check-stale-limits --repo <name>
-npx skill-family-doc-render@0.8.0 --status --repo <name>
+npx skill-family-doc-render@0.8.1 --check-project --repo <name>
+npx skill-family-doc-render@0.8.1 --check-layout --repo <name>
+npx skill-family-doc-render@0.8.1 --check-stale-limits --repo <name>
+npx skill-family-doc-render@0.8.1 --status --repo <name>
 ```
 
 3. **步骤 3（主控输出导览回复）**：结合当前诉求给出推荐调用的技能、推荐原因和一条可立即复制使用的提示词，不罗列与当前请求无关的空项；无需调用外部模型或写盘脚本。

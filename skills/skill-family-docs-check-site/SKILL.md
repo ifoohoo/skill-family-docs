@@ -33,20 +33,20 @@ description: 公开文档站的独立只读质量门禁与视觉体验验收技�
 
 ```bash
 # 1. 检查源输入、-site 仓库命名、版本源同版一致、USER-GUIDE 覆盖闭环、公开 README 在线文档链接、解码后防泄漏、覆盖快照、渲染基线及站内链接与锚点
-npx skill-family-doc-render@0.8.0 --check-project --repo <name>
+npx skill-family-doc-render@0.8.1 --check-project --repo <name>
 
 # 2. 纯 Node.js 静态 HTML/CSS 版面溢出抽检（默认 320,390,768,1280 四档像素宽度）与 SVG 纯白底色检查
-npx skill-family-doc-render@0.8.0 --check-layout --repo <name>
+npx skill-family-doc-render@0.8.1 --check-layout --repo <name>
 
 # 3. 扫描技能指令与公开说明中的过时限制表述、失效相对路径引用及未实现的 CLI 选项
-npx skill-family-doc-render@0.8.0 --check-stale-limits --repo <name>
+npx skill-family-doc-render@0.8.1 --check-stale-limits --repo <name>
 ```
 
 需要生成或读取结构化检查证明时，使用对应参数（读取证明不要求当前目录存在 `public-release.json`）：
 
 ```bash
-npx skill-family-doc-render@0.8.0 --check-project --repo <name> --conclusion-output /absolute/path/conclusion.json
-npx skill-family-doc-render@0.8.0 --read-proof --proof-root /absolute/proof-root --proof relative/conclusion.json
+npx skill-family-doc-render@0.8.1 --check-project --repo <name> --conclusion-output /absolute/path/conclusion.json
+npx skill-family-doc-render@0.8.1 --read-proof --proof-root /absolute/proof-root --proof relative/conclusion.json
 ```
 
 ### 步骤 2：代码、命令行与 Schema 事实核对（主控只读核收）

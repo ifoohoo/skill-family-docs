@@ -1,6 +1,6 @@
 {
   "name": "skill-family-docs",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "private": true,
   "description": "Five-host, five-skill plugin for Claude Code, Codex, Kimi Code, WorkBuddy/CodeBuddy, and Antigravity: planning, writing, building, and checking modern public documentation sites with skill-family-doc-render.",
   "author": {

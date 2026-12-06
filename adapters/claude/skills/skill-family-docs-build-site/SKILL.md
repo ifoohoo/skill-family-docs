@@ -54,15 +54,15 @@ description: 公开文档站的核心信息架构设计、Markdown 创作、随�
 4. 依次刷新覆盖锁、渲染站点、运行三项只读检查，并在真实浏览器完成双主题视觉走查：
 
 ```bash
-npx skill-family-doc-render@0.8.0 --refresh-coverage --repo <name>
-npx skill-family-doc-render@0.8.0 --repo <name>
-npx skill-family-doc-render@0.8.0 --check-project --repo <name>
-npx skill-family-doc-render@0.8.0 --check-layout --repo <name>
-npx skill-family-doc-render@0.8.0 --check-stale-limits --repo <name>
+npx skill-family-doc-render@0.8.1 --refresh-coverage --repo <name>
+npx skill-family-doc-render@0.8.1 --repo <name>
+npx skill-family-doc-render@0.8.1 --check-project --repo <name>
+npx skill-family-doc-render@0.8.1 --check-layout --repo <name>
+npx skill-family-doc-render@0.8.1 --check-stale-limits --repo <name>
 ```
 
 #### 模式 2：增量刷新（含公开 API/CLI 改动交付前的默认评估）
-1. 查看 Git 已暂存、未暂存与未跟踪变更（启用 `artifact-graph` 的项目一并读取变更上下文），运行 `npx skill-family-doc-render@0.8.0 --status --repo <name>` 获取覆盖状态与变化文件列表。
+1. 查看 Git 已暂存、未暂存与未跟踪变更（启用 `artifact-graph` 的项目一并读取变更上下文），运行 `npx skill-family-doc-render@0.8.1 --status --repo <name>` 获取覆盖状态与变化文件列表。
 2. **先执行结构重审触发检查（禁止提前刷新覆盖锁掩盖漏更）**：若命中以下任一条件——① 发生次版本或大版本能力跃迁（新增主界面范式、多个核心子模块或完整工作流阶段）；② 随包 `USER-GUIDE.md` 的一级目录结构已明显偏离 `pages.json` 导航结构；③ 源码与手册大改而文档站旧页面篇幅单薄或残留退役界面页签术语——**禁止按模式 2 仅在旧页面末尾追加几行补丁后直接跑 `--refresh-coverage`**，必须主动向维护者提议转入模式 4 重构导航与拆页。
 3. 未触发结构重构时，再判断本次变更是否改变了外部用户可见的用法：
    - **改变了用户可见用法**：实跑更新后的 CLI `--help` 并核对源码与 `USER-GUIDE.md` 差异，同步更新受影响的 `<id>.md` 页面与 `README.md`（保留原有页面路径、分组顺序与 `{#id}` 固定锚点），完成自然中文编辑与外部读者冷读验收后写回 `site.dir`；**最后**才运行 `--refresh-coverage`、重新渲染并跑通全部只读门禁（改动了图表或组件时补做浏览器双主题走查）；
