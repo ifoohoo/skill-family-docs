@@ -32,21 +32,21 @@ description: 公开文档站的独立只读质量门禁与视觉体验验收技�
 在包含 `public-release.json` 的工作区根目录依次运行：
 
 ```bash
-# 1. 检查源输入、-site 仓库命名与公开 README 在线文档链接、解码后防泄漏、覆盖快照、渲染基线及站内链接与锚点
-npx skill-family-doc-render@0.7.2 --check-project --repo <name>
+# 1. 检查源输入、-site 仓库命名、版本源同版一致、USER-GUIDE 覆盖闭环、公开 README 在线文档链接、解码后防泄漏、覆盖快照、渲染基线及站内链接与锚点
+npx skill-family-doc-render@0.8.0 --check-project --repo <name>
 
 # 2. 纯 Node.js 静态 HTML/CSS 版面溢出抽检（默认 320,390,768,1280 四档像素宽度）与 SVG 纯白底色检查
-npx skill-family-doc-render@0.7.2 --check-layout --repo <name>
+npx skill-family-doc-render@0.8.0 --check-layout --repo <name>
 
 # 3. 扫描技能指令与公开说明中的过时限制表述、失效相对路径引用及未实现的 CLI 选项
-npx skill-family-doc-render@0.7.2 --check-stale-limits --repo <name>
+npx skill-family-doc-render@0.8.0 --check-stale-limits --repo <name>
 ```
 
 需要生成或读取结构化检查证明时，使用对应参数（读取证明不要求当前目录存在 `public-release.json`）：
 
 ```bash
-npx skill-family-doc-render@0.7.2 --check-project --repo <name> --conclusion-output /absolute/path/conclusion.json
-npx skill-family-doc-render@0.7.2 --read-proof --proof-root /absolute/proof-root --proof relative/conclusion.json
+npx skill-family-doc-render@0.8.0 --check-project --repo <name> --conclusion-output /absolute/path/conclusion.json
+npx skill-family-doc-render@0.8.0 --read-proof --proof-root /absolute/proof-root --proof relative/conclusion.json
 ```
 
 ### 步骤 2：代码、命令行与 Schema 事实核对（主控只读核收）
@@ -56,6 +56,7 @@ npx skill-family-doc-render@0.7.2 --read-proof --proof-root /absolute/proof-root
 - **命令行参数与退出码真实存在**：实跑目标工具 `--help`，对照参数解析源码、`engines.node` 与退出码定义，逐处核对正文与表格里的命令示例、选项名、组合约束和退出码，确认没有虚构参数，也没有漏写必填前置选项（如 `--repo`）。
 - **配置示例可直接通过校验**：确认文中的 `public-release.json`、`pages.json` 等 JSON/YAML 示例符合严格 Schema（例如 `versionSources` 键名满足 `^@[A-Z0-9_]+@$`），且排障小节列出的报错信息都能在源码中找到对应出处。
 - **纯粹外部视角与自然中文表达**：确认正文无 `TODO` / `TBD` 占位符、无悬空替换提示、无本机绝对路径或测试凭据，不夹带新旧版本改造对比或内部审计免责套话，行文自然通顺、无自夸词和生硬翻译腔。
+- **信息架构新鲜度、同版一致与深度核查**：确认 `docs/public/release.json` 与主包 `package.json#/version` 完全一致；若随包附带 `USER-GUIDE.md`，确认已纳入 `site.coverage.inputs` 且其核心阶段/能力均已在公开站点充分展开，而非残留旧版界面页签名称或仅在页尾追加几行敷衍补丁；对带 GUI/工作台界面的产品，核对是否具备清晰流程图/示意图、分阶段实操步骤与排障页。
 - **独立公开文档仓 `-site` 命名与三处在线文档链接**：确认新建独立公开静态文档仓命名为 `<owner>/<id>-site`（`main:/` 部署，打 `site-v{version}` 标签；除声明 `legacySiteRepoAllowlist: true` 的历史存量仓外不使用 `-doc`、`-docs`、`-pages`、`-wiki` 后缀），且关联公开插件仓与 npm 包均已在 ① GitHub 仓库右侧 `About -> Website (homepageUrl)`、② `package.json#homepage`、③ 公开 `README.md`（含 `publicReadmePaths` 列出的全部公开包 `README`）首屏同步放上完整的 `https://` `pagesUrl` 链接，旧插件仓内重复的 Pages 已关停。
 
 ### 步骤 3：真机浏览器“浅色 + 深色双主题 × 390px / 1440px / 2560px”视觉走查（主控或浏览器子智能体）

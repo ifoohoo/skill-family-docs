@@ -1,5 +1,11 @@
 # 变更日志
 
+## 0.8.0
+
+- **`skill-family-docs-build-site` 新增结构重审触发门禁与 GUI 产品深度基线**：明确大版本/次版本能力跃迁、主界面范式变更或随包 `USER-GUIDE.md` 目录显著偏离 `pages.json` 时，禁止继续沿用模式 2 末尾补丁或提前刷新覆盖锁掩盖漏更，必须提议转入模式 4 重构导航与拆页；补充带图形工作台/交互界面产品的双色流程图、分阶段实操与排障页深度基线。
+- **`skill-family-docs-check-site` 与 `skill-family-docs-setup` 对齐 `0.8.0` 机械门禁与双单元发版接线**：明确将 `hooks.docs` 与 `workspace-site` 发布单元同步接入 `.release-skill/project.yaml`，并在人工审校环节核查同版一致、随包 `USER-GUIDE.md` 覆盖与旧界面术语残留。
+- 五宿主插件清单、四份平台适配器副本、`README.md`、`components.md` 及公开文档站同步升级至 `0.8.0`。
+
 ## 0.7.2
 
 - 统一按四段式标准结构升级全部 5 个技能入口（`help`、`quickstart`、`setup`、`build-site`、`check-site`）的 `SKILL.md`：补全适用边界、核心输入输出契约、分步工序分工及 AI 首轮自审与完成判据，同时保持既有断言句式与无失效路径引用。

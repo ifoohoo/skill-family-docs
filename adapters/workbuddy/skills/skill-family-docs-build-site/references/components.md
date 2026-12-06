@@ -1,6 +1,6 @@
 # 六类原生文档组件与现代 Markdown 写法参考
 
-`skill-family-doc-render@0.7.2`（`format: "markdown-v2"` / `template: "modern"`，自动兼容已有 `markdown-v1` / `editorial` 配置）支持标准 GFM Markdown（多级嵌套列表、任务列表、表格对齐、删除线、普通引用块、水平分隔线、`{#custom-id}` 固定锚点），并提供以下 6 类面向 AI 技能族与命令行文档的原生组件。
+`skill-family-doc-render@0.8.0`（`format: "markdown-v2"` / `template: "modern"`，自动兼容已有 `markdown-v1` / `editorial` 配置）支持标准 GFM Markdown（多级嵌套列表、任务列表、表格对齐、删除线、普通引用块、水平分隔线、`{#custom-id}` 固定锚点），并提供以下 6 类面向 AI 技能族与命令行文档的原生组件。
 
 ## 1. 全站偏好记忆的多宿主切换标签组（`::: tabs`）
 
@@ -51,7 +51,7 @@ codex plugin add my-plugin@skill-family-hub
 在工作区根目录编写 `public-release.json`。
 
 ### 第二步：撰写页面并执行渲染 {#step-render}
-运行 `npx skill-family-doc-render@0.7.2`。
+运行 `npx skill-family-doc-render@0.8.0`。
 :::
 ```
 

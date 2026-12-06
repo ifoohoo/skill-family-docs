@@ -61,7 +61,7 @@ description: 公开文档站的零写入环境探测与本地接入入口。先�
 ### 步骤 2：按获批计划落盘与只读复验（获用户明确授权后执行）
 
 1. 正式写盘前重跑一遍关键只读检查；若存在任何未定字段，或版本、路径、现有文件内容与冲突状态已变化，不得先执行计划的一部分，须重新展示完整计划并取得同意。
-2. 严格按获批命令、环境变量与路径写入精确依赖、`public-release.json` 站点字段、`pages.json` 及门禁脚本；把 `--check-project --repo <name>`、`--check-layout --repo <name>` 与 `--check-stale-limits --repo <name>` 串进现有文档门禁，不替换或跳过原检查（采用外部临时调用方案时不改 `package.json` 和锁文件）。
+2. 严格按获批命令、环境变量与路径写入精确依赖、`public-release.json` 站点字段、`pages.json` 及门禁脚本；把 `--check-project --repo <name>`、`--check-layout --repo <name>` 与 `--check-stale-limits --repo <name>` 串进现有文档门禁与 `.release-skill/project.yaml` 的 `hooks.docs`，不替换或跳过原检查（采用外部临时调用方案时不改 `package.json` 和锁文件，并在命令中锁定精确渲染器版本号）；若项目通过 `release-skill` 同步发布独立公开文档仓，一并规划 `workspace-site` 发布单元；若公开包附带 `USER-GUIDE.md`，将其纳入 `site.coverage.inputs`。
 3. 只有站点 `.md` 源文件已经齐备且覆盖范围核对无误时，才运行 `--refresh-coverage --repo <name>`；如果刚配好骨架、正文还没写，如实汇报“接入配置完成，等待首次生成”，留给 `skill-family-docs-build-site` 编写正文后再刷新覆盖锁。尚未接入发布工具的项目如实注明“本地接入完成，发布集成未配置”。对同一接入方案重复执行时，配置文件与锁文件内容保持不变。
 
 ## 四、AI 首轮自审清单与完成判据

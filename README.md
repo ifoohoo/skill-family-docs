@@ -4,7 +4,7 @@
 
 在线文档（GitHub Pages）：<https://ifoohoo.github.io/skill-family-doc-render-site/>
 
-插件本身不内嵌渲染引擎，底层调用精确版本的 npm 包 `skill-family-doc-render@0.7.2`：以 `format: "markdown-v2"` 与 `template: "modern"` 编译现代三栏响应式页面、多宿主联动切换标签、AI 对话提示词卡片与静态语法高亮代码块、序号步骤流、导览卡片网格、目录结构树、`?v=<sha8>` 内容指纹、解码后防泄漏扫描及静态质量检查（已有配置中的 `markdown-v1` 与 `editorial` 自动平滑映射至新内核）。
+插件本身不内嵌渲染引擎，底层调用精确版本的 npm 包 `skill-family-doc-render@0.8.0`：以 `format: "markdown-v2"` 与 `template: "modern"` 编译现代三栏响应式页面、多宿主联动切换标签、AI 对话提示词卡片与静态语法高亮代码块、序号步骤流、导览卡片网格、目录结构树、`?v=<sha8>` 内容指纹、解码后防泄漏扫描及静态质量检查（已有配置中的 `markdown-v1` 与 `editorial` 自动平滑映射至新内核）。
 
 ## 五个技能入口
 
@@ -43,19 +43,19 @@ Claude Code、WorkBuddy / CodeBuddy 与 Antigravity（通过根级 `plugin.json`
 在 `public-release.json` 所在目录运行渲染、覆盖快照管理与只读检查：
 
 ```bash
-npx skill-family-doc-render@0.7.2 --repo <name>
-npx skill-family-doc-render@0.7.2 --check-project --repo <name>
-npx skill-family-doc-render@0.7.2 --check-project --repo <name> --conclusion-output /absolute/path/conclusion.json
-npx skill-family-doc-render@0.7.2 --check-layout --repo <name>
-npx skill-family-doc-render@0.7.2 --check-stale-limits --repo <name>
-npx skill-family-doc-render@0.7.2 --status --repo <name>
-npx skill-family-doc-render@0.7.2 --refresh-coverage --repo <name>
+npx skill-family-doc-render@0.8.0 --repo <name>
+npx skill-family-doc-render@0.8.0 --check-project --repo <name>
+npx skill-family-doc-render@0.8.0 --check-project --repo <name> --conclusion-output /absolute/path/conclusion.json
+npx skill-family-doc-render@0.8.0 --check-layout --repo <name>
+npx skill-family-doc-render@0.8.0 --check-stale-limits --repo <name>
+npx skill-family-doc-render@0.8.0 --status --repo <name>
+npx skill-family-doc-render@0.8.0 --refresh-coverage --repo <name>
 ```
 
 只读核验已保存的文档检查证明（不要求当前目录存在 `public-release.json`）：
 
 ```bash
-npx skill-family-doc-render@0.7.2 --read-proof --proof-root /absolute/proof-root --proof relative/conclusion.json
+npx skill-family-doc-render@0.8.0 --read-proof --proof-root /absolute/proof-root --proof relative/conclusion.json
 ```
 
 ## 中文表达方法衔接

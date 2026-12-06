@@ -39,6 +39,8 @@ description: 公开文档站的核心信息架构设计、Markdown 创作、随�
    - **首页（`index.md`）**：直接讲清工具解决什么问题 + 1 张适配浅/深色模式的流程示意图（`::: diagram`）+ `::: steps` 三步上手主线 + `::: cards` 核心栏目导览卡片；
    - **快速上手（`quickstart.md`）**：明确环境版本要求 + `::: tabs sync="host"` 多宿主联动安装命令 + ```` ```prompt ```` 第一条发给 AI 的对话提示词 + `::: file-tree` 目录结构预览 + 本地静态服务器预览命令；
    - **场景指南页**：按产品的真实使用场景拆页，有几类场景就设几页，不凑固定页数；展示组件源码时紧接着放上真实渲染效果，让读者一眼对照；
+   - **带 GUI / 桌面工作台产品的深度基线**：区别于纯 CLI 或单一技能工具，若目标产品具备图形工作台、多阶段交互界面或双角色视图，首次建站或大版本升级时必须按真实界面主线拆分实操指南页（不把五六个核心阶段硬挤进一页几十行的简介），配套多张浅/深色自适应架构与流程图（必要时在站点静态资源目录放入脱敏实机截图），补齐基于真实报错码的排障页，并保持随包 `README.md` 与 `USER-GUIDE.md` 一致；
+   - **双单元联合发版与同版约束**：若项目通过 `release-skill` 同步发布独立公开文档仓（`workspace-site` 单元），`docs/public/release.json` 必须与主包 `package.json#/version` 保持完全一致（在 `site.versionSources` 同时绑定两者且主包非私有包时，`--check-project` 会自动强制校验），且项目须在 `.release-skill/project.yaml` 中同时配置 `hooks.docs` 与 `workspace-site` 发布单元；
    - **参考与排障页（`cli-and-config.md` 等）**：集中列出完整 CLI 参数表、退出码含义、配置字段说明，以及真实可触发报错的恢复办法。
    - 参照 `references/components.md` 选用六类原生组件；站内 `.svg` 图表必须同时适配浅色与深色背景（使用透明/半透明底色，或在 SVG `<style>` 中编写 `@media (prefers-color-scheme: dark)` 与配色变量，不硬写刺眼的纯白底 `<rect>`）；页面 `title`、卡片 `title`、图表 `title` 等纯文本属性不放未解析的反引号；如果正文提醒读者“把尖括号里的占位内容换成……”，紧邻的 `prompt` 卡片里必须真的带有对应的 `<...>` 占位符。
 3. **调用 `humanize-rewrite` 编辑自然中文并完成读者冷读**：阅读 `references/expression-registry.md`，通过 `agent-method-registry` 解析 `humanize-rewrite`——**默认采用 `shuorenhua` 结合个人中文行文偏好直接编辑原稿**（`humanize-rewrite@0.1.2` 及以上已默认绑定 `shuorenhua`），把处境、条件、动作与结果讲清楚，去掉自夸套话和生硬翻译腔；若项目在 `agent-methods.yaml` 中显式配置了其他合法实现则按项目配置执行，遇到方法禁用或路径缺失时立即停止并保留原稿。
@@ -52,19 +54,21 @@ description: 公开文档站的核心信息架构设计、Markdown 创作、随�
 4. 依次刷新覆盖锁、渲染站点、运行三项只读检查，并在真实浏览器完成双主题视觉走查：
 
 ```bash
-npx skill-family-doc-render@0.7.2 --refresh-coverage --repo <name>
-npx skill-family-doc-render@0.7.2 --repo <name>
-npx skill-family-doc-render@0.7.2 --check-project --repo <name>
-npx skill-family-doc-render@0.7.2 --check-layout --repo <name>
-npx skill-family-doc-render@0.7.2 --check-stale-limits --repo <name>
+npx skill-family-doc-render@0.8.0 --refresh-coverage --repo <name>
+npx skill-family-doc-render@0.8.0 --repo <name>
+npx skill-family-doc-render@0.8.0 --check-project --repo <name>
+npx skill-family-doc-render@0.8.0 --check-layout --repo <name>
+npx skill-family-doc-render@0.8.0 --check-stale-limits --repo <name>
 ```
 
 #### 模式 2：增量刷新（含公开 API/CLI 改动交付前的默认评估）
-1. 查看 Git 已暂存、未暂存与未跟踪变更（启用 `artifact-graph` 的项目一并读取变更上下文），运行 `npx skill-family-doc-render@0.7.2 --status --repo <name>` 获取覆盖状态与变化文件列表。
-2. 判断本次代码或配置变更是否改变了外部用户可见的用法：
-   - **改变了用户可见用法**：实跑更新后的 CLI `--help` 并核对源码差异，只修改受影响的 `<id>.md` 页面（保留原有页面路径、分组顺序与 `{#id}` 固定锚点），完成自然中文编辑与外部读者通读后写回 `site.dir`，随后刷新覆盖快照、重新渲染并跑通全部只读门禁（改动了图表或组件时补做浏览器双主题走查）；
+1. 查看 Git 已暂存、未暂存与未跟踪变更（启用 `artifact-graph` 的项目一并读取变更上下文），运行 `npx skill-family-doc-render@0.8.0 --status --repo <name>` 获取覆盖状态与变化文件列表。
+2. **先执行结构重审触发检查（禁止提前刷新覆盖锁掩盖漏更）**：若命中以下任一条件——① 发生次版本或大版本能力跃迁（新增主界面范式、多个核心子模块或完整工作流阶段）；② 随包 `USER-GUIDE.md` 的一级目录结构已明显偏离 `pages.json` 导航结构；③ 源码与手册大改而文档站旧页面篇幅单薄或残留退役界面页签术语——**禁止按模式 2 仅在旧页面末尾追加几行补丁后直接跑 `--refresh-coverage`**，必须主动向维护者提议转入模式 4 重构导航与拆页。
+3. 未触发结构重构时，再判断本次变更是否改变了外部用户可见的用法：
+   - **改变了用户可见用法**：实跑更新后的 CLI `--help` 并核对源码与 `USER-GUIDE.md` 差异，同步更新受影响的 `<id>.md` 页面与 `README.md`（保留原有页面路径、分组顺序与 `{#id}` 固定锚点），完成自然中文编辑与外部读者冷读验收后写回 `site.dir`；**最后**才运行 `--refresh-coverage`、重新渲染并跑通全部只读门禁（改动了图表或组件时补做浏览器双主题走查）；
    - **纯内部调整且用户用法未变**：保持现有文档正文不动，记录核对依据，仅运行 `--refresh-coverage --repo <name>` 并确认 `--check-project` 通过。
-3. 若用户明确要求“整篇重写”，仍在核实同一组源码事实的前提下重整行文，并保留既有页面 ID 与对外锚点。
+4. 牢记：`--refresh-coverage` 只是对受控输入做字节哈希快照，**绝不等于语义覆盖证明**；任何场景下都不得在尚未完成正文实质更新与冷读核对前提前运行 `--refresh-coverage`。
+5. 若用户明确要求“整篇重写”，仍在核实同一组源码事实的前提下重整行文，并保留既有页面 ID 与对外锚点。
 
 #### 模式 3：纯渲染重建
 当用户明确说明“只重新渲染”或“按现有 Markdown 重建静态页面”时，只运行确定性渲染与只读检查，**不改动任何 `.md` 源文件、`pages.json` 或 `site-coverage-lock.json`**。如果此时覆盖锁处于落后状态，照常完成静态页面重建，并在结果中如实说明“静态产物已按现有源重建，内容覆盖锁仍待审阅更新”。
