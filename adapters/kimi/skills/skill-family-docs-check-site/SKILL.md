@@ -32,15 +32,19 @@ description: 公开文档站的独立只读质量门禁与视觉体验验收技�
 在包含 `public-release.json` 的工作区根目录依次运行：
 
 ```bash
-# 1. 检查源输入、-site 仓库命名、版本源同版一致、USER-GUIDE 覆盖闭环、公开 README 在线文档链接、解码后防泄漏、覆盖快照、渲染基线及站内链接与锚点
+# 1. 检查源输入、-site 仓库命名、版本源同版一致、USER-GUIDE 覆盖闭环、公开 README 在线文档链接与派生目录防漂移、解码后防泄漏、覆盖快照、渲染基线及站内链接与锚点
 npx skill-family-doc-render@0.8.1 --check-project --repo <name>
 
-# 2. 纯 Node.js 静态 HTML/CSS 版面溢出抽检（默认 320,390,768,1280 四档像素宽度）与 SVG 纯白底色检查
+# 2. 纯 Node.js 静态 HTML/CSS 版面溢出抽检（默认 320,390,768,1280 四档像素宽度）、SVG 纯白底色与视觉认知负荷检查
+# 默认仅输出视觉负荷提示不改变退出码；附加 --strict-visual-load 可把视觉负荷告警升级为退出码 1 硬阻断
 npx skill-family-doc-render@0.8.1 --check-layout --repo <name>
+npx skill-family-doc-render@0.8.1 --check-layout --repo <name> --strict-visual-load
 
 # 3. 扫描技能指令与公开说明中的过时限制表述、失效相对路径引用及未实现的 CLI 选项
 npx skill-family-doc-render@0.8.1 --check-stale-limits --repo <name>
 ```
+
+若 `--check-project` 报告 README 派生目录标记区（`<!-- doc-render:toc:start -->` / `<!-- doc-render:toc:end -->`）与 `pages.json` 不一致，保持本技能只读边界，提示回到 `skill-family-docs-build-site` 运行 `npx skill-family-doc-render@0.8.1 --sync-readme-toc --repo <name>` 同步后再复检。
 
 需要生成或读取结构化检查证明时，使用对应参数（读取证明不要求当前目录存在 `public-release.json`）：
 
@@ -56,7 +60,8 @@ npx skill-family-doc-render@0.8.1 --read-proof --proof-root /absolute/proof-root
 - **命令行参数与退出码真实存在**：实跑目标工具 `--help`，对照参数解析源码、`engines.node` 与退出码定义，逐处核对正文与表格里的命令示例、选项名、组合约束和退出码，确认没有虚构参数，也没有漏写必填前置选项（如 `--repo`）。
 - **配置示例可直接通过校验**：确认文中的 `public-release.json`、`pages.json` 等 JSON/YAML 示例符合严格 Schema（例如 `versionSources` 键名满足 `^@[A-Z0-9_]+@$`），且排障小节列出的报错信息都能在源码中找到对应出处。
 - **纯粹外部视角与自然中文表达**：确认正文无 `TODO` / `TBD` 占位符、无悬空替换提示、无本机绝对路径或测试凭据，不夹带新旧版本改造对比或内部审计免责套话，行文自然通顺、无自夸词和生硬翻译腔。
-- **信息架构新鲜度、同版一致与深度核查**：确认 `docs/public/release.json` 与主包 `package.json#/version` 完全一致；若随包附带 `USER-GUIDE.md`，确认已纳入 `site.coverage.inputs` 且其核心阶段/能力均已在公开站点充分展开，而非残留旧版界面页签名称或仅在页尾追加几行敷衍补丁；对带 GUI/工作台界面的产品，核对是否具备清晰流程图/示意图、分阶段实操步骤与排障页。
+- **三文档 SSOT、README 七秒漏斗四件套与媒体分发边界**：确认公开知识站承载完整图文与脱敏截图，仓库 `README.md` 首屏严守七秒漏斗四件套（一句话尖锐楔子 + 1 张核心图 + 最短安装/预览入口 + `pagesUrl` 与自动派生目录，不堆砌长篇界面操作步骤，内部维护说明收至文末折叠或尾注），随包 `USER-GUIDE.md` 精简并纳入 `site.coverage.inputs`；同时核对脱敏截图 PNG 仅位于知识站 `site.dir/assets/`（像素层隐私脱敏由人工与核对清单复查，渲染器负责正文文本与引用路径防泄漏扫描），npm 工具包与插件包保持零截图 PNG。
+- **信息架构新鲜度、工作台骨架、同版一致与深度核查**：确认 `docs/public/release.json` 与主包 `package.json#/version` 完全一致；若产品为图形工作台或本地控制台，核对 `pages.json` 是否正确配置 `productKind: "workbench"`、**首页受众是否唯一锁定「制作者与装机决策者」且未与「终端用户」平分首屏**；若随包附带 `USER-GUIDE.md`，确认已纳入 `site.coverage.inputs` 且其核心阶段/能力均已在公开站点充分展开，而非残留旧版界面页签名称或仅在页尾追加几行敷衍补丁；对低认知负荷排版，结合 `--check-layout --strict-visual-load` 核查全部 7 项静态规则：连续文字墙（`> 650` 字符）、宽表（`> 6` 列或 `> 18` 行数据）、缺语义 `alt` 配图、连续堆叠配图（`>= 3` 张）、单页截图数（`> 3` 帧）、局部特写尺寸（`> 1600x1000px`，关键词启发式）与全站总览图数量（`> 1` 张，关键词启发式）；对后两项未命中文件名或 `alt` 关键词的截图，须在人工视觉走查中一并复核。
 - **独立公开文档仓 `-site` 命名与三处在线文档链接**：确认新建独立公开静态文档仓命名为 `<owner>/<id>-site`（`main:/` 部署，打 `site-v{version}` 标签；除声明 `legacySiteRepoAllowlist: true` 的历史存量仓外不使用 `-doc`、`-docs`、`-pages`、`-wiki` 后缀），且关联公开插件仓与 npm 包均已在 ① GitHub 仓库右侧 `About -> Website (homepageUrl)`、② `package.json#homepage`、③ 公开 `README.md`（含 `publicReadmePaths` 列出的全部公开包 `README`）首屏同步放上完整的 `https://` `pagesUrl` 链接，旧插件仓内重复的 Pages 已关停。
 
 ### 步骤 3：真机浏览器“浅色 + 深色双主题 × 390px / 1440px / 2560px”视觉走查（主控或浏览器子智能体）
@@ -69,7 +74,8 @@ npx skill-family-doc-render@0.8.1 --read-proof --proof-root /absolute/proof-root
 4. **行内 `code`、`#` 标题锚点与表格断行**：正文短行内 `code` 不在连字符或空格处碎裂折行；桌面端悬停或键盘聚焦 `h2`–`h5` 时右侧 `#` 锚点平滑浮现（触屏端保持半透明可点），点击后能复制章节链接并弹出提示；表格首列参数名不被硬拆碎，超长路径在 `320px` / `390px` 窄屏下正常折行或框内滚动。
 5. **复制提示条对比度与聚焦框样式**：点击复制代码或章节链接后，右下角提示条在浅色与深色主题下文字清晰（深色下不闪白底）；点击锚点跳转后标题不出现横跨整行的粗聚焦框，按 `Tab` 键切换交互控件时 `:focus-visible` 轮廓清楚可见。
 6. **`⌘K` 搜索高亮与右侧目录滚动联动**：搜索结果用 `<mark>` 标出命中词，页面入口与小节入口摘要区分清楚；从页首一直滚到页尾底部时，右侧 `本页内容` 目录能逐节准确高亮到最后一节。
-7. **底部分页与禁用脚本降级**：底部 `← 上一篇 / 下一篇 →` 翻页链完整；禁用浏览器 JavaScript 后，正文、折叠目录、平铺展开的宿主标签和底部分页仍可正常浏览。
+7. **`.doc-figure img` 原生灯箱与无障碍焦点复位**：点击任意正文配图（及使用键盘 `Tab` 聚焦后按 `Enter` 或 `Space`）均可复用 `#doc-diagram-dialog` 展开清晰大图（`object-fit: contain`，深色主题下图片边缘与弹窗底板对比清晰）；按 `Escape`、点击关闭按钮或遮罩收起弹窗后，页面滚动位置与键盘焦点精准复位回原触发图片；禁用 JavaScript 时，原图与 `<figcaption>` 仍静态可读且无失效按钮占位。
+8. **底部分页与禁用脚本降级**：底部 `← 上一篇 / 下一篇 →` 翻页链完整；禁用浏览器 JavaScript 后，正文、折叠目录、平铺展开的宿主标签、静态图注和底部分页仍可正常浏览。
 
 ## 四、AI 首轮自审清单与完成判据
 
@@ -88,3 +94,4 @@ npx skill-family-doc-render@0.8.1 --read-proof --proof-root /absolute/proof-root
 
 <!-- @feature DOC1 @scenario S-01 S-02 -->
 <!-- @feature DOC2 @scenario S-04 S-05 -->
+<!-- @feature DOC3 @scenario S-06 S-07 -->
